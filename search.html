@@ -1,0 +1,26 @@
+<script>
+    const productsName = ['Indomie Goreng', 'Pepsodent', 'Cheetos', 'Oatside', 'Sari Roti'];
+    const productsPrice = [3_100, 19_000, 11_000, 9_000, 4_500];
+    const productsStock = [200, 125, 300, 100, 350];
+    const formatter = Intl.NumberFormat('id-ID');
+
+    const choosen = parseInt(prompt(`
+Menu Hari Ini:
+
+${productsName.map((name, i) => {
+    return `${i+1}. ${name}`
+}).join('\n')}
+\n
+Pilih (1-${productsName.length}) untuk menampilkan data produk:
+    `));
+
+    if (!choosen) {
+        alert(`Pilihan ${choosen}  ◆  Kamu harus pilih (1-${productsName.length}) dan kamu tidak memilih apa-apa!`);
+    } else if (choosen < 1 || choosen > productsName.length) {
+        alert(`Pilihan ${choosen}  ◆  Harus pilih (1-${productsName.length}) karena jumlah produk hanya ada ${productsName.length}!`);
+    } else {
+        const choosenIdx = choosen-1;
+        alert(`${choosen}. ${productsName[choosenIdx]}  ▶  Rp${formatter.format(productsPrice[choosenIdx])} (${productsStock[choosenIdx]} Pcs)`);
+    }
+
+</script>

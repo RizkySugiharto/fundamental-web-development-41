@@ -1,0 +1,32 @@
+<script>
+    const firstInput = parseFloat(prompt("Type any number: "));
+    const operatorInput = prompt("Type an operator (+, -, *, /, %, ^): ");
+    const secondInput = parseFloat(prompt("Type any number: "));
+    let result;
+
+    switch (operatorInput) {
+        case '+':
+            result = firstInput + secondInput;
+            break;
+        case '-':
+            result = firstInput - secondInput;
+            break;
+        case '*':
+            result = firstInput * secondInput;
+            break;
+        case '/':
+            result = firstInput / secondInput;
+            break;
+        case '%':
+            result = firstInput % secondInput;
+            break;
+        case '^':
+            result = firstInput ** secondInput;
+            break;
+        default:
+            break;
+    }
+
+    alert(`The result of ${firstInput} ${operatorInput} ${secondInput} is ${result === undefined || isNaN(result) ? "-" :  result}`);
+    
+</script>
