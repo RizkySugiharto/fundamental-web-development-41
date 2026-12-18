@@ -7,7 +7,7 @@ export default function RefPage() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event?.preventDefault();
-    setUsername(inputUsername.current?.value ?? "");
+    setUsername(inputUsername.current?.value || "anonymous");
   };
 
   return (
